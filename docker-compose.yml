@@ -1,0 +1,22 @@
+# docker-compose.yml (VERSIÓN CORRECTA)
+
+# Puedes eliminar esta línea, como sugiere el warning. Ya no es necesaria.
+# version: '3.8' 
+
+services:
+  postgres:
+    image: postgres:latest
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "5432:5432"
+    volumes:
+      # Esta línea DEBE usar 'postgres-data', NO './postgres'
+      - postgres-data:/var/lib/postgresql/data
+
+# Esta sección DEBE estar al final del archivo, al mismo nivel que 'services'
+volumes:
+  postgres-data:
